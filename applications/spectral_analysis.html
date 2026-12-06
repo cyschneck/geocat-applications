@@ -547,37 +547,67 @@
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base rgba(0, 0, 0, 1))
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, white)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
   );
 }
 
@@ -586,36 +616,57 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, #111111)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
   );
 }
 
@@ -768,6 +819,20 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -910,6 +975,15 @@ body.vscode-dark {
   display: contents;
 }
 
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -978,8 +1052,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 20px !important;
-  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -994,6 +1068,37 @@ body.vscode-dark {
   display: block;
 }
 
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
 .xr-var-data > table {
   float: right;
 }
@@ -1002,6 +1107,11 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -1026,6 +1136,18 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -1038,11 +1160,12 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
+  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-background-color);
+  background: var(--xr-row-color, var(--xr-background-color));
   padding-right: 10px;
 }
 
@@ -1066,10 +1189,64 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 22kB
 Dimensions:  (time: 1404)
@@ -1085,14 +1262,14 @@ Attributes:
     creation_date:  Tue Mar 30 09:29:20 MST 1999
     references:     Trenberth, Mon. Wea. Rev: 2/1984
     time_span:      1882 - 1998
-    conventions:    None</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-ef97fe30-7c8d-4066-b87a-28edf8944d67' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-ef97fe30-7c8d-4066-b87a-28edf8944d67' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 1404</li></ul></div></li><li class='xr-section-item'><input id='section-e53a3b7b-6e86-42ed-b658-f97bcff83168' class='xr-section-summary-in' type='checkbox' checked /><label for='section-e53a3b7b-6e86-42ed-b658-f97bcff83168' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>int32</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 ... 1400 1401 1402 1403</div><input id='attrs-cc77d4c6-e3dc-4fd7-98eb-384bd11098bb' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-cc77d4c6-e3dc-4fd7-98eb-384bd11098bb' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-10bb563b-1b86-47d4-99e1-801794a62098' class='xr-var-data-in' type='checkbox'><label for='data-10bb563b-1b86-47d4-99e1-801794a62098' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name :</span></dt><dd>Months Since January 1882</dd><dt><span>units :</span></dt><dd>months</dd></dl></div><div class='xr-var-data'><pre>array([   0,    1,    2, ..., 1401, 1402, 1403], shape=(1404,), dtype=int32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-b10002db-683e-4318-a648-83eda49e3c8d' class='xr-section-summary-in' type='checkbox' checked /><label for='section-b10002db-683e-4318-a648-83eda49e3c8d' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>date</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-239f2b37-4d6e-46c6-9c15-2c4e6805d72e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-239f2b37-4d6e-46c6-9c15-2c4e6805d72e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f5f297be-8cc9-4000-92ea-c85f6297efcb' class='xr-var-data-in' type='checkbox'><label for='data-f5f297be-8cc9-4000-92ea-c85f6297efcb' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>Yr-Mo</dd><dt><span>long_name :</span></dt><dd>Year-Month</dd><dt><span>units :</span></dt><dd>YYYYMM</dd></dl></div><div class='xr-var-data'><pre>[1404 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>DSOI</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b9f7c0c2-8e4a-41bb-b171-4b2b44d7d42c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b9f7c0c2-8e4a-41bb-b171-4b2b44d7d42c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-58ccb12a-3083-4c54-bdfe-421656307fb1' class='xr-var-data-in' type='checkbox'><label for='data-58ccb12a-3083-4c54-bdfe-421656307fb1' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>DSOI</dd><dt><span>long_name :</span></dt><dd>Darwin Southern Oscillation Index</dd><dt><span>units :</span></dt><dd>dimensionless</dd></dl></div><div class='xr-var-data'><pre>[1404 values with dtype=float32]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-2251be4e-9440-482d-926c-1aadf2f163dc' class='xr-section-summary-in' type='checkbox' checked /><label for='section-2251be4e-9440-482d-926c-1aadf2f163dc' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(7)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>title :</span></dt><dd>Darwin Southern Oscillation Index</dd><dt><span>source :</span></dt><dd>Climate Analysis Section, NCAR</dd><dt><span>history :</span></dt><dd>
+    conventions:    None</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-a91d855c-ddc2-41dd-9345-6b29d3429b5f' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-a91d855c-ddc2-41dd-9345-6b29d3429b5f' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 1404</li></ul></div></li><li class='xr-section-item'><input id='section-4736d95a-0dea-49a9-aac1-4140cce8b958' class='xr-section-summary-in' type='checkbox' checked /><label for='section-4736d95a-0dea-49a9-aac1-4140cce8b958' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-a96806f2-9d64-41ac-81d9-9a38b4c16314' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-a96806f2-9d64-41ac-81d9-9a38b4c16314' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-c3bca7be-7050-4ddc-b714-c037362361a5' class='xr-all-data-in' type='checkbox'><label for='data-all-c3bca7be-7050-4ddc-b714-c037362361a5' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>int32</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 ... 1400 1401 1402 1403</div><input id='attrs-74376444-2f9f-4770-b97a-f479288e3d92' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-74376444-2f9f-4770-b97a-f479288e3d92' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e7e2e1d9-7804-4a31-ac26-2de3c8b519a2' class='xr-var-data-in' type='checkbox'><label for='data-e7e2e1d9-7804-4a31-ac26-2de3c8b519a2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Months Since January 1882</dd><dt><span>units</span></dt><dd>months</dd></dl></div><div class='xr-var-data'><pre>array([   0,    1,    2, ..., 1401, 1402, 1403], shape=(1404,), dtype=int32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-8fb2a732-20d8-4a75-ab6e-197fcf19207a' class='xr-section-summary-in' type='checkbox' checked /><label for='section-8fb2a732-20d8-4a75-ab6e-197fcf19207a' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-7732545b-49de-4a13-a553-eb47e2eb25d7' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-7732545b-49de-4a13-a553-eb47e2eb25d7' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-64b344f8-13cd-428a-a43e-a76fa556f1c8' class='xr-all-data-in' type='checkbox'><label for='data-all-64b344f8-13cd-428a-a43e-a76fa556f1c8' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>date</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-de9375f0-b471-4fa8-8abd-a8db2f0a4026' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-de9375f0-b471-4fa8-8abd-a8db2f0a4026' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-744c7016-89d8-4912-8f69-ef69c0ad2b42' class='xr-var-data-in' type='checkbox'><label for='data-744c7016-89d8-4912-8f69-ef69c0ad2b42' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>Yr-Mo</dd><dt><span>long_name</span></dt><dd>Year-Month</dd><dt><span>units</span></dt><dd>YYYYMM</dd></dl></div><div class='xr-var-data'><pre>[1404 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>DSOI</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-0d0feb67-528c-47e1-a522-1aa3480a1837' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0d0feb67-528c-47e1-a522-1aa3480a1837' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e21d1667-b680-475f-9361-e0b6729d347f' class='xr-var-data-in' type='checkbox'><label for='data-e21d1667-b680-475f-9361-e0b6729d347f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>DSOI</dd><dt><span>long_name</span></dt><dd>Darwin Southern Oscillation Index</dd><dt><span>units</span></dt><dd>dimensionless</dd></dl></div><div class='xr-var-data'><pre>[1404 values with dtype=float32]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-41defc3d-804b-4c76-821a-745d0fdccee3' class='xr-section-summary-in' type='checkbox' checked /><label for='section-41defc3d-804b-4c76-821a-745d0fdccee3' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(7)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>title</span></dt><dd>Darwin Southern Oscillation Index</dd><dt><span>source</span></dt><dd>Climate Analysis Section, NCAR</dd><dt><span>history</span></dt><dd>
 DSOI = - Normalized Darwin
 Normalized sea level pressure is used.
 The normalization is done using Trenberth&#x27;s method.
 Briefly, the overall anomaly standard dev for Darwin
 is used to normalize rather than the st dev of each month&#x27;s
 anomaly. This optimizes the signal-to-noise ratio.
-see  http://www.cgd.ucar.edu/cas/climind/soi.html</dd><dt><span>creation_date :</span></dt><dd>Tue Mar 30 09:29:20 MST 1999</dd><dt><span>references :</span></dt><dd>Trenberth, Mon. Wea. Rev: 2/1984</dd><dt><span>time_span :</span></dt><dd>1882 - 1998</dd><dt><span>conventions :</span></dt><dd>None</dd></dl></div></li></ul></div></div></div></div>
+see  http://www.cgd.ucar.edu/cas/climind/soi.html</dd><dt><span>creation_date</span></dt><dd>Tue Mar 30 09:29:20 MST 1999</dd><dt><span>references</span></dt><dd>Trenberth, Mon. Wea. Rev: 2/1984</dd><dt><span>time_span</span></dt><dd>1882 - 1998</dd><dt><span>conventions</span></dt><dd>None</dd></dl></div></li></ul></div></div></div></div>
 </div>
 </section>
 <section id="time-series-correction">
@@ -1234,37 +1411,67 @@ see  http://www.cgd.ucar.edu/cas/climind/soi.html</dd><dt><span>creation_date :<
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base rgba(0, 0, 0, 1))
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, white)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
   );
 }
 
@@ -1273,36 +1480,57 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, #111111)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
   );
 }
 
@@ -1455,6 +1683,20 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -1597,6 +1839,15 @@ body.vscode-dark {
   display: contents;
 }
 
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -1665,8 +1916,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 20px !important;
-  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -1681,6 +1932,37 @@ body.vscode-dark {
   display: block;
 }
 
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
 .xr-var-data > table {
   float: right;
 }
@@ -1689,6 +1971,11 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -1713,6 +2000,18 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -1725,11 +2024,12 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
+  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-background-color);
+  background: var(--xr-row-color, var(--xr-background-color));
   padding-right: 10px;
 }
 
@@ -1753,10 +2053,64 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 18kB
 Dimensions:  (time: 768)
@@ -1771,11 +2125,11 @@ Attributes:
     source:         Climate Analysis Section, NCAR
     history:        \nCreated to test specxy routines
     creation_date:  Tue Mar 30 12:34:39 MST 1999
-    conventions:    None</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-c4358c01-7176-4683-b383-e63351bd519c' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-c4358c01-7176-4683-b383-e63351bd519c' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div></li><li class='xr-section-item'><input id='section-becd2f25-ac20-4e04-9eea-93fbfb0cd7f2' class='xr-section-summary-in' type='checkbox' checked /><label for='section-becd2f25-ac20-4e04-9eea-93fbfb0cd7f2' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-27ec4c6e-9c7b-487f-ba8d-f6b3b69ddc0b' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-27ec4c6e-9c7b-487f-ba8d-f6b3b69ddc0b' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a99fdd72-c955-466f-802d-53325ac82450' class='xr-var-data-in' type='checkbox'><label for='data-a99fdd72-c955-466f-802d-53325ac82450' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
+    conventions:    None</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-9c709253-2d11-44ad-95f2-2acde72dd4bf' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-9c709253-2d11-44ad-95f2-2acde72dd4bf' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div></li><li class='xr-section-item'><input id='section-19530667-a066-4be0-b076-aeac70c9ba26' class='xr-section-summary-in' type='checkbox' checked /><label for='section-19530667-a066-4be0-b076-aeac70c9ba26' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-e0ad47e9-4bf9-434c-821e-2a0311a4f76f' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-e0ad47e9-4bf9-434c-821e-2a0311a4f76f' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-c810d099-3bbe-41e0-8b75-072fee0f6fad' class='xr-all-data-in' type='checkbox'><label for='data-all-c810d099-3bbe-41e0-8b75-072fee0f6fad' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-747a9042-5dec-4858-b68f-c5879772274e' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-747a9042-5dec-4858-b68f-c5879772274e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-29329370-cc88-4a28-97a6-40501a4050d3' class='xr-var-data-in' type='checkbox'><label for='data-29329370-cc88-4a28-97a6-40501a4050d3' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
        &#x27;1935-03-01T00:00:00.000000&#x27;, ..., &#x27;1998-10-01T00:00:00.000000&#x27;,
        &#x27;1998-11-01T00:00:00.000000&#x27;, &#x27;1998-12-01T00:00:00.000000&#x27;],
-      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-73e5e242-e1c1-472c-811b-eb2dde97ba88' class='xr-section-summary-in' type='checkbox' checked /><label for='section-73e5e242-e1c1-472c-811b-eb2dde97ba88' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>date</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fe9b705a-6ba5-4884-ae2d-08cae64d3ca4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fe9b705a-6ba5-4884-ae2d-08cae64d3ca4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8a2b343f-bcf6-43ee-9fa3-3d7681bfd6b4' class='xr-var-data-in' type='checkbox'><label for='data-8a2b343f-bcf6-43ee-9fa3-3d7681bfd6b4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>Yr-Mo</dd><dt><span>long_name :</span></dt><dd>Year-Month</dd><dt><span>units :</span></dt><dd>YYYYMM</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>DSLP</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-783663cb-a6bb-4954-94fd-1f183cf8ba19' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-783663cb-a6bb-4954-94fd-1f183cf8ba19' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-988132e4-181f-4ab9-80c7-bff84ff9c241' class='xr-var-data-in' type='checkbox'><label for='data-988132e4-181f-4ab9-80c7-bff84ff9c241' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>DSLP</dd><dt><span>long_name :</span></dt><dd>Darwin Sea Level Pressure Anomalies</dd><dt><span>units :</span></dt><dd>hPa</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>TSLP</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-698bcb43-c9e2-4a63-aa9d-34a4be5b22fb' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-698bcb43-c9e2-4a63-aa9d-34a4be5b22fb' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-54d6c5fe-7df3-42a7-acea-266dce134dd9' class='xr-var-data-in' type='checkbox'><label for='data-54d6c5fe-7df3-42a7-acea-266dce134dd9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>TSLP</dd><dt><span>long_name :</span></dt><dd>Tahiti Sea Level Pressure Anomalies</dd><dt><span>units :</span></dt><dd>hPa</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float32]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-afefe729-aced-40f2-9ff6-52f8f64d8e1b' class='xr-section-summary-in' type='checkbox' checked /><label for='section-afefe729-aced-40f2-9ff6-52f8f64d8e1b' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(5)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>title :</span></dt><dd>Darwin and Tahiti Sea Level Pressure Anomalies: 1935-1998</dd><dt><span>source :</span></dt><dd>Climate Analysis Section, NCAR</dd><dt><span>history :</span></dt><dd>
-Created to test specxy routines</dd><dt><span>creation_date :</span></dt><dd>Tue Mar 30 12:34:39 MST 1999</dd><dt><span>conventions :</span></dt><dd>None</dd></dl></div></li></ul></div></div></div></div>
+      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-0ce9750f-48f9-4ed0-a1f8-a543e2ccc6af' class='xr-section-summary-in' type='checkbox' checked /><label for='section-0ce9750f-48f9-4ed0-a1f8-a543e2ccc6af' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(3)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-402b070e-8c0a-4ef9-afb5-9e4337d32044' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-402b070e-8c0a-4ef9-afb5-9e4337d32044' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-80d69c55-fd67-4bd5-91af-1839b7aaed26' class='xr-all-data-in' type='checkbox'><label for='data-all-80d69c55-fd67-4bd5-91af-1839b7aaed26' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>date</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5ffce769-5493-410a-b535-15aaa35fe07e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5ffce769-5493-410a-b535-15aaa35fe07e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6f7d0614-e406-4d00-9657-b3652c8511aa' class='xr-var-data-in' type='checkbox'><label for='data-6f7d0614-e406-4d00-9657-b3652c8511aa' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>Yr-Mo</dd><dt><span>long_name</span></dt><dd>Year-Month</dd><dt><span>units</span></dt><dd>YYYYMM</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>DSLP</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-4150376b-62e9-4091-9de0-ce03ca22d139' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4150376b-62e9-4091-9de0-ce03ca22d139' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ced6775d-d214-4ec2-97db-2b1972d3e884' class='xr-var-data-in' type='checkbox'><label for='data-ced6775d-d214-4ec2-97db-2b1972d3e884' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>DSLP</dd><dt><span>long_name</span></dt><dd>Darwin Sea Level Pressure Anomalies</dd><dt><span>units</span></dt><dd>hPa</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>TSLP</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-372d4448-7f62-4c67-94fc-e5836bef0bb7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-372d4448-7f62-4c67-94fc-e5836bef0bb7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ec32370f-01f2-4a51-b1ef-35bb651d1d2a' class='xr-var-data-in' type='checkbox'><label for='data-ec32370f-01f2-4a51-b1ef-35bb651d1d2a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>TSLP</dd><dt><span>long_name</span></dt><dd>Tahiti Sea Level Pressure Anomalies</dd><dt><span>units</span></dt><dd>hPa</dd></dl></div><div class='xr-var-data'><pre>[768 values with dtype=float32]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-58763676-8d33-4d82-924c-1b4c82e0af02' class='xr-section-summary-in' type='checkbox' checked /><label for='section-58763676-8d33-4d82-924c-1b4c82e0af02' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(5)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>title</span></dt><dd>Darwin and Tahiti Sea Level Pressure Anomalies: 1935-1998</dd><dt><span>source</span></dt><dd>Climate Analysis Section, NCAR</dd><dt><span>history</span></dt><dd>
+Created to test specxy routines</dd><dt><span>creation_date</span></dt><dd>Tue Mar 30 12:34:39 MST 1999</dd><dt><span>conventions</span></dt><dd>None</dd></dl></div></li></ul></div></div></div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1803,37 +2157,67 @@ Created to test specxy routines</dd><dt><span>creation_date :</span></dt><dd>Tue
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base rgba(0, 0, 0, 1))
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, white)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
   );
 }
 
@@ -1842,36 +2226,57 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, #111111)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
   );
 }
 
@@ -2024,6 +2429,20 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -2166,6 +2585,15 @@ body.vscode-dark {
   display: contents;
 }
 
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -2234,8 +2662,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 20px !important;
-  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -2250,6 +2678,37 @@ body.vscode-dark {
   display: block;
 }
 
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
 .xr-var-data > table {
   float: right;
 }
@@ -2258,6 +2717,11 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -2282,6 +2746,18 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -2294,11 +2770,12 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
+  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-background-color);
+  background: var(--xr-row-color, var(--xr-background-color));
   padding-right: 10px;
 }
 
@@ -2322,10 +2799,64 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.DataArray &#x27;DSLP&#x27; (time: 768)&gt; Size: 3kB
 [768 values with dtype=float32]
@@ -2334,10 +2865,10 @@ Coordinates:
 Attributes:
     short_name:  DSLP
     long_name:   Darwin Sea Level Pressure Anomalies
-    units:       hPa</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataArray</div><div class='xr-obj-name'>&#x27;DSLP&#x27;</div><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-array-wrap'><input id='section-48a321ef-dd0f-4701-9983-4a837fbfceb9' class='xr-array-in' type='checkbox' checked><label for='section-48a321ef-dd0f-4701-9983-4a837fbfceb9' title='Show/hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-array-preview xr-preview'><span>...</span></div><div class='xr-array-data'><pre>[768 values with dtype=float32]</pre></div></div></li><li class='xr-section-item'><input id='section-f4cd8388-cb94-4bca-85c6-4e0c4fc59e7d' class='xr-section-summary-in' type='checkbox' checked /><label for='section-f4cd8388-cb94-4bca-85c6-4e0c4fc59e7d' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-af574cef-eb99-452d-a74d-5025b5921706' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-af574cef-eb99-452d-a74d-5025b5921706' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-91ba9663-dfce-4687-b95e-50671553bc8f' class='xr-var-data-in' type='checkbox'><label for='data-91ba9663-dfce-4687-b95e-50671553bc8f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
+    units:       hPa</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataArray</div><div class='xr-obj-name'>&#x27;DSLP&#x27;</div><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-array-wrap'><input id='section-a89c0cbf-0c77-44c3-9027-8f6554b19782' class='xr-array-in' type='checkbox' checked><label for='section-a89c0cbf-0c77-44c3-9027-8f6554b19782' title='Show/hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-array-preview xr-preview'><span>...</span></div><div class='xr-array-data'><pre>[768 values with dtype=float32]</pre></div></div></li><li class='xr-section-item'><input id='section-fc3e97c5-74c4-4509-9c0a-844e53540c46' class='xr-section-summary-in' type='checkbox' checked /><label for='section-fc3e97c5-74c4-4509-9c0a-844e53540c46' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-1e858c90-6774-40bc-8053-cd1ec313c5e5' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-1e858c90-6774-40bc-8053-cd1ec313c5e5' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-260e9410-ce0a-4db7-8a13-983429d60b3d' class='xr-all-data-in' type='checkbox'><label for='data-all-260e9410-ce0a-4db7-8a13-983429d60b3d' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-05046ebe-ce6f-4d32-b5d7-8b941cf7d8ad' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-05046ebe-ce6f-4d32-b5d7-8b941cf7d8ad' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ab7a51ce-3f96-42e4-a757-10e62e3dccad' class='xr-var-data-in' type='checkbox'><label for='data-ab7a51ce-3f96-42e4-a757-10e62e3dccad' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
        &#x27;1935-03-01T00:00:00.000000&#x27;, ..., &#x27;1998-10-01T00:00:00.000000&#x27;,
        &#x27;1998-11-01T00:00:00.000000&#x27;, &#x27;1998-12-01T00:00:00.000000&#x27;],
-      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-945af365-6363-406c-931b-3e4536529de8' class='xr-section-summary-in' type='checkbox' checked /><label for='section-945af365-6363-406c-931b-3e4536529de8' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>DSLP</dd><dt><span>long_name :</span></dt><dd>Darwin Sea Level Pressure Anomalies</dd><dt><span>units :</span></dt><dd>hPa</dd></dl></div></li></ul></div></div></div></div>
+      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-7452f279-34bc-4d72-961d-ecb71a6041dd' class='xr-section-summary-in' type='checkbox' checked /><label for='section-7452f279-34bc-4d72-961d-ecb71a6041dd' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>DSLP</dd><dt><span>long_name</span></dt><dd>Darwin Sea Level Pressure Anomalies</dd><dt><span>units</span></dt><dd>hPa</dd></dl></div></li></ul></div></div></div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -2365,37 +2896,67 @@ Attributes:
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base rgba(0, 0, 0, 1))
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, white)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
   );
 }
 
@@ -2404,36 +2965,57 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --jp-content-font-color0,
-    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
   );
   --xr-font-color2: var(
-    --jp-content-font-color2,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
   );
   --xr-font-color3: var(
-    --jp-content-font-color3,
-    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
   );
   --xr-border-color: var(
-    --jp-border-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
   );
   --xr-disabled-color: var(
-    --jp-layout-color3,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
   );
   --xr-background-color: var(
-    --jp-layout-color0,
-    var(--pst-color-on-background, #111111)
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
   );
   --xr-background-color-row-even: var(
-    --jp-layout-color1,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
   );
   --xr-background-color-row-odd: var(
-    --jp-layout-color2,
-    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
   );
 }
 
@@ -2586,6 +3168,20 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -2728,6 +3324,15 @@ body.vscode-dark {
   display: contents;
 }
 
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -2796,8 +3401,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 20px !important;
-  padding-top: 10px !important;
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -2812,6 +3417,37 @@ body.vscode-dark {
   display: block;
 }
 
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
 .xr-var-data > table {
   float: right;
 }
@@ -2820,6 +3456,11 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -2844,6 +3485,18 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -2856,11 +3509,12 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
+  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-background-color);
+  background: var(--xr-row-color, var(--xr-background-color));
   padding-right: 10px;
 }
 
@@ -2884,10 +3538,64 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.DataArray &#x27;TSLP&#x27; (time: 768)&gt; Size: 3kB
 [768 values with dtype=float32]
@@ -2896,10 +3604,10 @@ Coordinates:
 Attributes:
     short_name:  TSLP
     long_name:   Tahiti Sea Level Pressure Anomalies
-    units:       hPa</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataArray</div><div class='xr-obj-name'>&#x27;TSLP&#x27;</div><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-array-wrap'><input id='section-14f2c3a9-4b29-42a9-9936-e822491c3d85' class='xr-array-in' type='checkbox' checked><label for='section-14f2c3a9-4b29-42a9-9936-e822491c3d85' title='Show/hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-array-preview xr-preview'><span>...</span></div><div class='xr-array-data'><pre>[768 values with dtype=float32]</pre></div></div></li><li class='xr-section-item'><input id='section-1fc9a484-12ba-4e8c-93c4-e899f1bf734c' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1fc9a484-12ba-4e8c-93c4-e899f1bf734c' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-cfe53fc5-8e27-48fa-b053-5a048881d572' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-cfe53fc5-8e27-48fa-b053-5a048881d572' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-97c2016d-ef03-45a7-89a8-be2c135744e6' class='xr-var-data-in' type='checkbox'><label for='data-97c2016d-ef03-45a7-89a8-be2c135744e6' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
+    units:       hPa</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataArray</div><div class='xr-obj-name'>&#x27;TSLP&#x27;</div><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 768</li></ul></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-array-wrap'><input id='section-dc1c1b7a-6318-481e-993d-2993db528265' class='xr-array-in' type='checkbox' checked><label for='section-dc1c1b7a-6318-481e-993d-2993db528265' title='Show/hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-array-preview xr-preview'><span>...</span></div><div class='xr-array-data'><pre>[768 values with dtype=float32]</pre></div></div></li><li class='xr-section-item'><input id='section-c73c2ae2-5a60-4cd2-abc0-bbffbf92e8ff' class='xr-section-summary-in' type='checkbox' checked /><label for='section-c73c2ae2-5a60-4cd2-abc0-bbffbf92e8ff' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-8f4fbc85-6894-460c-8d56-79c0333a0c1a' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-8f4fbc85-6894-460c-8d56-79c0333a0c1a' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-ba72d497-c1f9-4144-8f20-7b5f9bfe00ad' class='xr-all-data-in' type='checkbox'><label for='data-all-ba72d497-c1f9-4144-8f20-7b5f9bfe00ad' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>1935-01-01 ... 1998-12-01</div><input id='attrs-5e67e66f-eeaf-4a2b-9ae4-678ba7f738ab' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-5e67e66f-eeaf-4a2b-9ae4-678ba7f738ab' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8f27f7b1-60c5-418d-a696-688e1edcc69c' class='xr-var-data-in' type='checkbox'><label for='data-8f27f7b1-60c5-418d-a696-688e1edcc69c' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([&#x27;1935-01-01T00:00:00.000000&#x27;, &#x27;1935-02-01T00:00:00.000000&#x27;,
        &#x27;1935-03-01T00:00:00.000000&#x27;, ..., &#x27;1998-10-01T00:00:00.000000&#x27;,
        &#x27;1998-11-01T00:00:00.000000&#x27;, &#x27;1998-12-01T00:00:00.000000&#x27;],
-      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-8e9d5e20-a3ab-41ce-81b8-92f4cf665603' class='xr-section-summary-in' type='checkbox' checked /><label for='section-8e9d5e20-a3ab-41ce-81b8-92f4cf665603' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>short_name :</span></dt><dd>TSLP</dd><dt><span>long_name :</span></dt><dd>Tahiti Sea Level Pressure Anomalies</dd><dt><span>units :</span></dt><dd>hPa</dd></dl></div></li></ul></div></div></div></div>
+      shape=(768,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-748df775-2195-4538-bcbb-8aea4ee313c3' class='xr-section-summary-in' type='checkbox' checked /><label for='section-748df775-2195-4538-bcbb-8aea4ee313c3' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>short_name</span></dt><dd>TSLP</dd><dt><span>long_name</span></dt><dd>Tahiti Sea Level Pressure Anomalies</dd><dt><span>units</span></dt><dd>hPa</dd></dl></div></li></ul></div></div></div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -2964,7 +3672,7 @@ Attributes:
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/4b2699b1cdd906cd6e2b2b09e69d02b6e1b3d885e07601d0629a6d182b2f4ab1.png" src="../_images/4b2699b1cdd906cd6e2b2b09e69d02b6e1b3d885e07601d0629a6d182b2f4ab1.png" />
+<img alt="../_images/83109bc09ee61057565032e3dbdabb649f6e17ca8ca3a9d4c3f02967e475205d.png" src="../_images/83109bc09ee61057565032e3dbdabb649f6e17ca8ca3a9d4c3f02967e475205d.png" />
 </div>
 </div>
 </section>
